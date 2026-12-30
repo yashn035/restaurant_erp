@@ -1,0 +1,40 @@
+# ─── Python ────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.so
+
+# ─── Frappe / bench ────────────────────────────────────
+sites/
+*.log
+bench-*.log
+.env.local
+.env.*.local
+.env
+site_config.json
+common_site_config.json
+*.pem
+*.key
+config.json
+
+# ─── IDE / OS ──────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ─── Build artifacts ───────────────────────────────────
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# ─── Keep example env files
+!.env.example
+!.env.template
