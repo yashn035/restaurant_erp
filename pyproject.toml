@@ -1,0 +1,18 @@
+[project]
+name = "restaurant_erp"
+authors = [
+    { name = "Your Name", email = "you@example.com" }
+]
+description = "Frappe/ERPNext v15 custom app extending standard modules for Epicurean Restaurant ERP."
+requires-python = ">=3.11"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    "requests>=2.31.0",
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.dev-dependencies]
