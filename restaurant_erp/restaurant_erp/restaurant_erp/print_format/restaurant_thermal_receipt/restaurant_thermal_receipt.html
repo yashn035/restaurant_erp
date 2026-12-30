@@ -1,0 +1,233 @@
+{# 80mm Thermal Receipt Jinja Print Format for ERPNext v15 Sales Invoice #}
+<style>
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+  .thermal-receipt {
+    width: 72mm;
+    max-width: 80mm;
+    margin: 0 auto;
+    padding: 3mm 2mm;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    line-height: 1.35;
+    color: #000000;
+    background: #ffffff;
+  }
+  .thermal-receipt * {
+    box-sizing: border-box;
+  }
+  .tr-center { text-align: center; }
+  .tr-right { text-align: right; }
+  .tr-left { text-align: left; }
+  .tr-bold { font-weight: bold; }
+  .tr-title {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin: 0 0 2px 0;
+  }
+  .tr-small { font-size: 10px; }
+  .tr-divider {
+    border-top: 1px dashed #000000;
+    margin: 5px 0;
+  }
+  .tr-divider-solid {
+    border-top: 1px solid #000000;
+    margin: 5px 0;
+  }
+  .tr-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2px 0;
+  }
+  .tr-table th {
+    border-bottom: 1px dashed #000000;
+    padding: 2px 1px;
+    font-size: 10px;
+    text-transform: uppercase;
+  }
+  .tr-table td {
+    padding: 2px 1px;
+    vertical-align: top;
+    font-size: 10.5px;
+  }
+  .tr-grand-total td {
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 1px;
+    border-top: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+  }
+</style>
+
+{% set company_doc = frappe.get_doc("Company", doc.company) if doc.company and frappe.db.exists("Company", doc.company) else None %}
+<div class="thermal-receipt">
+  <!-- Restaurant Header -->
+  <div class="tr-center">
+    <div class="tr-title">{{ (company_doc.company_name if company_doc else doc.company) or "EPICUREAN RESTAURANT" }}</div>
+    {% if doc.company_address_display %}
+      <div class="tr-small">{{ doc.company_address_display | striptags }}</div>
+    {% elif company_doc and company_doc.phone_no %}
+      <div class="tr-small">Tel: {{ company_doc.phone_no }}</div>
+    {% endif %}
+    {% if company_doc and company_doc.tax_id %}
+      <div class="tr-small">GSTIN: {{ company_doc.tax_id }}</div>
+    {% endif %}
+    {% if doc.company_gstin %}
+      <div class="tr-small">GSTIN: {{ doc.company_gstin }}</div>
+    {% endif %}
+    <div class="tr-small tr-bold" style="margin-top:3px;">TAX INVOICE</div>
+  </div>
+
+  <div class="tr-divider"></div>
+
+  <!-- Invoice Metadata -->
+  <table class="tr-table tr-small">
+    <tr>
+      <td class="tr-left">Bill No:</td>
+      <td class="tr-right tr-bold">{{ doc.name }}</td>
+    </tr>
+    <tr>
+      <td class="tr-left">Date / Time:</td>
+      <td class="tr-right">{{ doc.posting_date }} {{ ((doc.posting_time or "") | string).split(".")[0] }}</td>
+    </tr>
+    {% if doc.custom_service_type %}
+    <tr>
+      <td class="tr-left">Order Type:</td>
+      <td class="tr-right">{{ doc.custom_service_type }}</td>
+    </tr>
+    {% endif %}
+    {% if doc.custom_restaurant_table %}
+    <tr>
+      <td class="tr-left">Table No:</td>
+      <td class="tr-right tr-bold">{{ doc.custom_restaurant_table }}{% if doc.custom_guest_count %} ({{ doc.custom_guest_count }} pax){% endif %}</td>
+    </tr>
+    {% endif %}
+  </table>
+
+  <div class="tr-divider"></div>
+
+  <!-- Customer Information -->
+  <table class="tr-table tr-small">
+    <tr>
+      <td class="tr-left">Customer:</td>
+      <td class="tr-right">{{ doc.customer_name or doc.customer or "Walk-in Guest" }}</td>
+    </tr>
+    {% if doc.custom_customer_phone or doc.contact_mobile %}
+    <tr>
+      <td class="tr-left">Phone:</td>
+      <td class="tr-right">{{ doc.custom_customer_phone or doc.contact_mobile }}</td>
+    </tr>
+    {% endif %}
+  </table>
+
+  <div class="tr-divider"></div>
+
+  <!-- Line Items -->
+  <table class="tr-table">
+    <thead>
+      <tr>
+        <th class="tr-left" style="width:46%;">Item</th>
+        <th class="tr-right" style="width:12%;">Qty</th>
+        <th class="tr-right" style="width:20%;">Rate</th>
+        <th class="tr-right" style="width:22%;">Amt</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in doc.items %}
+      <tr>
+        <td class="tr-left">
+          {{ item.item_name or item.item_code }}
+          {% if item.discount_percentage and item.discount_percentage > 0 %}
+            <div class="tr-small">(-{{ "%.1f" | format(item.discount_percentage) }}%)</div>
+          {% endif %}
+        </td>
+        <td class="tr-right">{{ "%.2f" | format(item.qty) if (item.qty % 1) else (item.qty | int) }}</td>
+        <td class="tr-right">{{ "%.2f" | format(item.rate) }}</td>
+        <td class="tr-right">{{ "%.2f" | format(item.amount) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="tr-divider"></div>
+
+  <!-- Totals & Taxes -->
+  <table class="tr-table">
+    <tr>
+      <td class="tr-left">Subtotal</td>
+      <td class="tr-right">{{ doc.currency or "INR" }} {{ "%.2f" | format(doc.total or doc.net_total or 0) }}</td>
+    </tr>
+    {% if doc.discount_amount and doc.discount_amount > 0 %}
+    <tr>
+      <td class="tr-left">Discount{% if doc.additional_discount_percentage %} ({{ "%.1f" | format(doc.additional_discount_percentage) }}%){% endif %}</td>
+      <td class="tr-right">-{{ "%.2f" | format(doc.discount_amount) }}</td>
+    </tr>
+    {% endif %}
+    {% if doc.taxes %}
+      {% for tax in doc.taxes %}
+        {% if tax.tax_amount %}
+        <tr>
+          <td class="tr-left">{{ tax.description }}{% if tax.rate %} ({{ "%.1f" | format(tax.rate) }}%){% endif %}</td>
+          <td class="tr-right">{{ "%.2f" | format(tax.tax_amount) }}</td>
+        </tr>
+        {% endif %}
+      {% endfor %}
+    {% elif doc.total_taxes_and_charges %}
+      <tr>
+        <td class="tr-left">Taxes &amp; Charges</td>
+        <td class="tr-right">{{ "%.2f" | format(doc.total_taxes_and_charges) }}</td>
+      </tr>
+    {% endif %}
+    {% if doc.rounding_adjustment %}
+    <tr>
+      <td class="tr-left">Rounding</td>
+      <td class="tr-right">{{ "%.2f" | format(doc.rounding_adjustment) }}</td>
+    </tr>
+    {% endif %}
+    <tr class="tr-grand-total">
+      <td class="tr-left">GRAND TOTAL</td>
+      <td class="tr-right">{{ doc.currency or "INR" }} {{ "%.2f" | format(doc.rounded_total or doc.grand_total or 0) }}</td>
+    </tr>
+  </table>
+
+  <!-- Payment Details -->
+  <div class="tr-divider"></div>
+  <div class="tr-small tr-bold">PAYMENT DETAILS</div>
+  <table class="tr-table tr-small">
+    {% if doc.payments %}
+      {% for pay in doc.payments %}
+        {% if pay.amount %}
+        <tr>
+          <td class="tr-left">{{ pay.mode_of_payment }}</td>
+          <td class="tr-right">{{ doc.currency or "INR" }} {{ "%.2f" | format(pay.amount) }}</td>
+        </tr>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <tr>
+        <td class="tr-left">Paid Amount</td>
+        <td class="tr-right">{{ doc.currency or "INR" }} {{ "%.2f" | format(doc.paid_amount or 0) }}</td>
+      </tr>
+    {% endif %}
+    {% if doc.outstanding_amount and doc.outstanding_amount > 0 %}
+    <tr>
+      <td class="tr-left tr-bold">Balance Due</td>
+      <td class="tr-right tr-bold">{{ doc.currency or "INR" }} {{ "%.2f" | format(doc.outstanding_amount) }}</td>
+    </tr>
+    {% else %}
+    <tr>
+      <td class="tr-left">Payment Status</td>
+      <td class="tr-right tr-bold">{{ doc.status or "Paid" }}</td>
+    </tr>
+    {% endif %}
+  </table>
+
+  <div class="tr-divider"></div>
+  <div class="tr-center tr-small">
+    <div>{{ doc.custom_receipt_footer_note or "Thank you for dining with us! Visit again." }}</div>
+    <div style="margin-top:2px;">*** End of Receipt ***</div>
+  </div>
+</div>

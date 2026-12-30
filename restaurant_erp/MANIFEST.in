@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include restaurant_erp *.css
+recursive-include restaurant_erp *.csv
+recursive-include restaurant_erp *.html
+recursive-include restaurant_erp *.ico
+recursive-include restaurant_erp *.js
+recursive-include restaurant_erp *.json
+recursive-include restaurant_erp *.md
+recursive-include restaurant_erp *.png
+recursive-include restaurant_erp *.py
+recursive-include restaurant_erp *.svg
+recursive-include restaurant_erp *.txt
+recursive-exclude restaurant_erp *.pyc

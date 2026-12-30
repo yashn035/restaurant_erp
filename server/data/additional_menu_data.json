@@ -1,0 +1,892 @@
+[
+    {
+        "name": "Butter Chicken",
+        "city": "Ludhiana",
+        "state": "Punjab",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 100,
+        "estimated_price": 450,
+        "description": "Classic Punjabi chicken curry."
+    },
+    {
+        "name": "Dal Makhani",
+        "city": "Amritsar",
+        "state": "Punjab",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 95,
+        "estimated_price": 300,
+        "description": "Rich lentil dish."
+    },
+    {
+        "name": "Amritsari Kulcha",
+        "city": "Amritsar",
+        "state": "Punjab",
+        "type": "Veg",
+        "category": "Bread",
+        "popularity_score": 98,
+        "estimated_price": 150,
+        "description": "Stuffed bread from Amritsar."
+    },
+    {
+        "name": "Sarson Ka Saag",
+        "city": "Jalandhar",
+        "state": "Punjab",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 90,
+        "estimated_price": 250,
+        "description": "Mustard greens curry."
+    },
+    {
+        "name": "Chole Bhature",
+        "city": "Chandigarh",
+        "state": "Punjab",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 96,
+        "estimated_price": 200,
+        "description": "Spicy chickpeas with fried bread."
+    },
+    {
+        "name": "Masala Dosa",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "type": "Veg",
+        "category": "Breakfast",
+        "popularity_score": 100,
+        "estimated_price": 120,
+        "description": "Crispy crepe with potato filling."
+    },
+    {
+        "name": "Idli Sambar",
+        "city": "Madurai",
+        "state": "Tamil Nadu",
+        "type": "Veg",
+        "category": "Breakfast",
+        "popularity_score": 95,
+        "estimated_price": 80,
+        "description": "Steamed rice cakes with lentil soup."
+    },
+    {
+        "name": "Chettinad Chicken",
+        "city": "Karaikudi",
+        "state": "Tamil Nadu",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 98,
+        "estimated_price": 350,
+        "description": "Spicy chicken curry."
+    },
+    {
+        "name": "Pongal",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "type": "Veg",
+        "category": "Breakfast",
+        "popularity_score": 92,
+        "estimated_price": 100,
+        "description": "Rice and lentil porridge."
+    },
+    {
+        "name": "Dhokla",
+        "city": "Ahmedabad",
+        "state": "Gujarat",
+        "type": "Veg",
+        "category": "Snack",
+        "popularity_score": 98,
+        "estimated_price": 150,
+        "description": "Steamed savory cake."
+    },
+    {
+        "name": "Thepla",
+        "city": "Rajkot",
+        "state": "Gujarat",
+        "type": "Veg",
+        "category": "Bread",
+        "popularity_score": 95,
+        "estimated_price": 50,
+        "description": "Spiced flatbread."
+    },
+    {
+        "name": "Undhiyu",
+        "city": "Surat",
+        "state": "Gujarat",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 99,
+        "estimated_price": 300,
+        "description": "Mixed vegetable casserole."
+    },
+    {
+        "name": "Khandvi",
+        "city": "Vadodara",
+        "state": "Gujarat",
+        "type": "Veg",
+        "category": "Snack",
+        "popularity_score": 90,
+        "estimated_price": 120,
+        "description": "Gram flour rolls."
+    },
+    {
+        "name": "Rosogolla",
+        "city": "Kolkata",
+        "state": "West Bengal",
+        "type": "Veg",
+        "category": "Dessert",
+        "popularity_score": 100,
+        "estimated_price": 20,
+        "description": "Spongy cottage cheese balls in syrup."
+    },
+    {
+        "name": "Macher Jhol",
+        "city": "Kolkata",
+        "state": "West Bengal",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 98,
+        "estimated_price": 250,
+        "description": "Traditional fish curry."
+    },
+    {
+        "name": "Kosha Mangsho",
+        "city": "Kolkata",
+        "state": "West Bengal",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 99,
+        "estimated_price": 400,
+        "description": "Spicy mutton curry."
+    },
+    {
+        "name": "Mishti Doi",
+        "city": "Darjeeling",
+        "state": "West Bengal",
+        "type": "Veg",
+        "category": "Dessert",
+        "popularity_score": 95,
+        "estimated_price": 50,
+        "description": "Sweet fermented yogurt."
+    },
+    {
+        "name": "Dal Baati Churma",
+        "city": "Jaipur",
+        "state": "Rajasthan",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 100,
+        "estimated_price": 350,
+        "description": "Hard wheat rolls with lentils."
+    },
+    {
+        "name": "Laal Maas",
+        "city": "Jodhpur",
+        "state": "Rajasthan",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 99,
+        "estimated_price": 500,
+        "description": "Fiery mutton curry."
+    },
+    {
+        "name": "Ghevar",
+        "city": "Jaipur",
+        "state": "Rajasthan",
+        "type": "Veg",
+        "category": "Dessert",
+        "popularity_score": 95,
+        "estimated_price": 300,
+        "description": "Disc-shaped sweet cake."
+    },
+    {
+        "name": "Ker Sangri",
+        "city": "Jaisalmer",
+        "state": "Rajasthan",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 92,
+        "estimated_price": 250,
+        "description": "Desert beans and berries."
+    },
+    {
+        "name": "Appam with Stew",
+        "city": "Kochi",
+        "state": "Kerala",
+        "type": "Veg",
+        "category": "Breakfast",
+        "popularity_score": 98,
+        "estimated_price": 180,
+        "description": "Rice pancakes with coconut stew."
+    },
+    {
+        "name": "Puttu and Kadala Curry",
+        "city": "Thiruvananthapuram",
+        "state": "Kerala",
+        "type": "Veg",
+        "category": "Breakfast",
+        "popularity_score": 96,
+        "estimated_price": 120,
+        "description": "Steamed rice cake with chickpea curry."
+    },
+    {
+        "name": "Kerala Sadya",
+        "city": "Thrissur",
+        "state": "Kerala",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 95,
+        "estimated_price": 250,
+        "description": "Traditional vegetarian feast."
+    },
+    {
+        "name": "Karimeen Pollichathu",
+        "city": "Alappuzha",
+        "state": "Kerala",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 99,
+        "estimated_price": 550,
+        "description": "Pearl spot fish marinated and roasted."
+    },
+    {
+        "name": "Bisi Bele Bath",
+        "city": "Bangalore",
+        "state": "Karnataka",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 97,
+        "estimated_price": 120,
+        "description": "Spicy rice and lentil dish."
+    },
+    {
+        "name": "Mysore Pak",
+        "city": "Mysore",
+        "state": "Karnataka",
+        "type": "Veg",
+        "category": "Dessert",
+        "popularity_score": 98,
+        "estimated_price": 150,
+        "description": "Rich sweet made of ghee, sugar, and gram flour."
+    },
+    {
+        "name": "Ragi Mudde",
+        "city": "Hassan",
+        "state": "Karnataka",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 90,
+        "estimated_price": 100,
+        "description": "Finger millet balls."
+    },
+    {
+        "name": "Neer Dosa",
+        "city": "Mangalore",
+        "state": "Karnataka",
+        "type": "Veg",
+        "category": "Breakfast",
+        "popularity_score": 94,
+        "estimated_price": 80,
+        "description": "Thin rice crepes."
+    },
+    {
+        "name": "Hyderabadi Biryani",
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 100,
+        "estimated_price": 350,
+        "description": "World famous aromatic rice dish."
+    },
+    {
+        "name": "Haleem",
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 98,
+        "estimated_price": 250,
+        "description": "Stew composed of meat, lentils and pounded wheat."
+    },
+    {
+        "name": "Gongura Mutton",
+        "city": "Vijayawada",
+        "state": "Andhra Pradesh",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 96,
+        "estimated_price": 400,
+        "description": "Mutton curry cooked with sorrel leaves."
+    },
+    {
+        "name": "Putharekulu",
+        "city": "Rajahmundry",
+        "state": "Andhra Pradesh",
+        "type": "Veg",
+        "category": "Dessert",
+        "popularity_score": 92,
+        "estimated_price": 50,
+        "description": "Paper sweet."
+    },
+    {
+        "name": "Tunday Kabab",
+        "city": "Lucknow",
+        "state": "Uttar Pradesh",
+        "type": "Non-Veg",
+        "category": "Starter",
+        "popularity_score": 99,
+        "estimated_price": 250,
+        "description": "Melt-in-mouth minced meat kebabs."
+    },
+    {
+        "name": "Galouti Kabab",
+        "city": "Lucknow",
+        "state": "Uttar Pradesh",
+        "type": "Non-Veg",
+        "category": "Starter",
+        "popularity_score": 98,
+        "estimated_price": 280,
+        "description": "Soft spiced kebabs."
+    },
+    {
+        "name": "Petha",
+        "city": "Agra",
+        "state": "Uttar Pradesh",
+        "type": "Veg",
+        "category": "Dessert",
+        "popularity_score": 95,
+        "estimated_price": 100,
+        "description": "Soft candy made from ash gourd."
+    },
+    {
+        "name": "Banarasi Paan",
+        "city": "Varanasi",
+        "state": "Uttar Pradesh",
+        "type": "Veg",
+        "category": "Dessert",
+        "popularity_score": 100,
+        "estimated_price": 50,
+        "description": "Betel leaf preparation."
+    },
+    {
+        "name": "Poha Jalebi",
+        "city": "Indore",
+        "state": "Madhya Pradesh",
+        "type": "Veg",
+        "category": "Breakfast",
+        "popularity_score": 98,
+        "estimated_price": 60,
+        "description": "Flattened rice with sweet spirals."
+    },
+    {
+        "name": "Bhutte Ka Kees",
+        "city": "Indore",
+        "state": "Madhya Pradesh",
+        "type": "Veg",
+        "category": "Snack",
+        "popularity_score": 92,
+        "estimated_price": 80,
+        "description": "Grated corn snack."
+    },
+    {
+        "name": "Dal Bafla",
+        "city": "Ujjain",
+        "state": "Madhya Pradesh",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 90,
+        "estimated_price": 200,
+        "description": "Baked dough balls with lentils."
+    },
+    {
+        "name": "Vindaloo",
+        "city": "Panaji",
+        "state": "Goa",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 99,
+        "estimated_price": 450,
+        "description": "Spicy and tangy pork curry."
+    },
+    {
+        "name": "Chicken Xacuti",
+        "city": "Margao",
+        "state": "Goa",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 96,
+        "estimated_price": 400,
+        "description": "Chicken curry with roasted spices and coconut."
+    },
+    {
+        "name": "Bebinca",
+        "city": "Panaji",
+        "state": "Goa",
+        "type": "Veg",
+        "category": "Dessert",
+        "popularity_score": 95,
+        "estimated_price": 200,
+        "description": "Layered Goan pudding."
+    },
+    {
+        "name": "Rogan Josh",
+        "city": "Srinagar",
+        "state": "Jammu and Kashmir",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 100,
+        "estimated_price": 500,
+        "description": "Aromatic lamb curry."
+    },
+    {
+        "name": "Yakhni Pulao",
+        "city": "Srinagar",
+        "state": "Jammu and Kashmir",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 96,
+        "estimated_price": 400,
+        "description": "Rice cooked in yogurt based meat broth."
+    },
+    {
+        "name": "Kahwa",
+        "city": "Srinagar",
+        "state": "Jammu and Kashmir",
+        "type": "Veg",
+        "category": "Beverage",
+        "popularity_score": 98,
+        "estimated_price": 100,
+        "description": "Saffron tea."
+    },
+    {
+        "name": "Litti Chokha",
+        "city": "Patna",
+        "state": "Bihar",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 99,
+        "estimated_price": 100,
+        "description": "Stuffed wheat balls with mashed vegetables."
+    },
+    {
+        "name": "Thekua",
+        "city": "Patna",
+        "state": "Bihar",
+        "type": "Veg",
+        "category": "Dessert",
+        "popularity_score": 90,
+        "estimated_price": 150,
+        "description": "Deep fried sweet snack."
+    },
+    {
+        "name": "Chhena Poda",
+        "city": "Puri",
+        "state": "Odisha",
+        "type": "Veg",
+        "category": "Dessert",
+        "popularity_score": 98,
+        "estimated_price": 200,
+        "description": "Roasted cheese dessert."
+    },
+    {
+        "name": "Dalma",
+        "city": "Bhubaneswar",
+        "state": "Odisha",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 92,
+        "estimated_price": 150,
+        "description": "Lentils cooked with vegetables."
+    },
+    {
+        "name": "Siddu",
+        "city": "Manali",
+        "state": "Himachal Pradesh",
+        "type": "Veg",
+        "category": "Snack",
+        "popularity_score": 94,
+        "estimated_price": 120,
+        "description": "Steamed stuffed bun."
+    },
+    {
+        "name": "Dham",
+        "city": "Manali",
+        "state": "Himachal Pradesh",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 90,
+        "estimated_price": 300,
+        "description": "Traditional festive meal."
+    },
+    {
+        "name": "Masor Tenga",
+        "city": "Guwahati",
+        "state": "Assam",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 96,
+        "estimated_price": 300,
+        "description": "Sour fish curry."
+    },
+    {
+        "name": "Khar",
+        "city": "Guwahati",
+        "state": "Assam",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 90,
+        "estimated_price": 200,
+        "description": "Alkaline preparation with raw papaya."
+    },
+    {
+        "name": "Momos",
+        "city": "Shillong",
+        "state": "Meghalaya",
+        "type": "Non-Veg",
+        "category": "Snack",
+        "popularity_score": 100,
+        "estimated_price": 150,
+        "description": "Steamed dumplings."
+    },
+    {
+        "name": "Paushtik Roti",
+        "city": "Dehradun",
+        "state": "Uttarakhand",
+        "type": "Veg",
+        "category": "Bread",
+        "popularity_score": 88,
+        "estimated_price": 50,
+        "description": "Nutritious flatbread."
+    },
+    {
+        "name": "Kafuli",
+        "city": "Dehradun",
+        "state": "Uttarakhand",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 85,
+        "estimated_price": 200,
+        "description": "Spinach and fenugreek curry."
+    },
+    {
+        "name": "Thukpa",
+        "city": "Itanagar",
+        "state": "Arunachal Pradesh",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 95,
+        "estimated_price": 200,
+        "description": "Noodle soup."
+    },
+    {
+        "name": "Bamboo Shoot Fry",
+        "city": "Itanagar",
+        "state": "Arunachal Pradesh",
+        "type": "Veg",
+        "category": "Side Dish",
+        "popularity_score": 90,
+        "estimated_price": 150,
+        "description": "Tender bamboo shoots stir-fried."
+    },
+    {
+        "name": "Chila",
+        "city": "Raipur",
+        "state": "Chhattisgarh",
+        "type": "Veg",
+        "category": "Breakfast",
+        "popularity_score": 92,
+        "estimated_price": 80,
+        "description": "Rice flour crepe."
+    },
+    {
+        "name": "Farah",
+        "city": "Raipur",
+        "state": "Chhattisgarh",
+        "type": "Veg",
+        "category": "Snack",
+        "popularity_score": 90,
+        "estimated_price": 100,
+        "description": "Steamed rice dumplings."
+    },
+    {
+        "name": "Bajra Khichdi",
+        "city": "Gurugram",
+        "state": "Haryana",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 94,
+        "estimated_price": 180,
+        "description": "Pearl millet porridge."
+    },
+    {
+        "name": "Besan Masala Roti",
+        "city": "Faridabad",
+        "state": "Haryana",
+        "type": "Veg",
+        "category": "Bread",
+        "popularity_score": 90,
+        "estimated_price": 40,
+        "description": "Spiced gram flour flatbread."
+    },
+    {
+        "name": "Dhuska",
+        "city": "Ranchi",
+        "state": "Jharkhand",
+        "type": "Veg",
+        "category": "Snack",
+        "popularity_score": 95,
+        "estimated_price": 60,
+        "description": "Deep-fried rice and lentil cake."
+    },
+    {
+        "name": "Rugra",
+        "city": "Ranchi",
+        "state": "Jharkhand",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 92,
+        "estimated_price": 250,
+        "description": "Mushroom curry."
+    },
+    {
+        "name": "Kangshoi",
+        "city": "Imphal",
+        "state": "Manipur",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 94,
+        "estimated_price": 150,
+        "description": "Vegetable stew."
+    },
+    {
+        "name": "Eromba",
+        "city": "Imphal",
+        "state": "Manipur",
+        "type": "Non-Veg",
+        "category": "Side Dish",
+        "popularity_score": 96,
+        "estimated_price": 180,
+        "description": "Fermented fish spread."
+    },
+    {
+        "name": "Bai",
+        "city": "Aizawl",
+        "state": "Mizoram",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 95,
+        "estimated_price": 150,
+        "description": "Mixed vegetable stew with pork sauce."
+    },
+    {
+        "name": "Vawksa Rep",
+        "city": "Aizawl",
+        "state": "Mizoram",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 98,
+        "estimated_price": 300,
+        "description": "Smoked pork with greens."
+    },
+    {
+        "name": "Smoked Pork",
+        "city": "Kohima",
+        "state": "Nagaland",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 100,
+        "estimated_price": 350,
+        "description": "Pork cooked with bamboo shoots."
+    },
+    {
+        "name": "Bamboo Shoot Curry",
+        "city": "Dimapur",
+        "state": "Nagaland",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 92,
+        "estimated_price": 200,
+        "description": "Spicy bamboo shoot curry."
+    },
+    {
+        "name": "Momo",
+        "city": "Gangtok",
+        "state": "Sikkim",
+        "type": "Non-Veg",
+        "category": "Snack",
+        "popularity_score": 100,
+        "estimated_price": 150,
+        "description": "Steamed dumplings."
+    },
+    {
+        "name": "Phagshapa",
+        "city": "Gangtok",
+        "state": "Sikkim",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 96,
+        "estimated_price": 300,
+        "description": "Pork stew with radishes."
+    },
+    {
+        "name": "Mui Borok",
+        "city": "Agartala",
+        "state": "Tripura",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 95,
+        "estimated_price": 250,
+        "description": "Fermented fish dish."
+    },
+    {
+        "name": "Kosoi Bwtwi",
+        "city": "Agartala",
+        "state": "Tripura",
+        "type": "Veg",
+        "category": "Side Dish",
+        "popularity_score": 90,
+        "estimated_price": 120,
+        "description": "Beans and garlic stir fry."
+    },
+    {
+        "name": "Fish Curry",
+        "city": "Port Blair",
+        "state": "Andaman and Nicobar Islands",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 98,
+        "estimated_price": 350,
+        "description": "Fresh island fish curry."
+    },
+    {
+        "name": "Coconut Prawn Curry",
+        "city": "Port Blair",
+        "state": "Andaman and Nicobar Islands",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 99,
+        "estimated_price": 450,
+        "description": "Creamy prawn curry."
+    },
+    {
+        "name": "Butter Chicken",
+        "city": "Chandigarh",
+        "state": "Chandigarh",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 100,
+        "estimated_price": 450,
+        "description": "Classic Punjabi chicken curry."
+    },
+    {
+        "name": "Chole Bhature",
+        "city": "Chandigarh",
+        "state": "Chandigarh",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 98,
+        "estimated_price": 200,
+        "description": "Spicy chickpeas with fried bread."
+    },
+    {
+        "name": "Ubadiyu",
+        "city": "Silvassa",
+        "state": "Dadra and Nagar Haveli and Daman and Diu",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 95,
+        "estimated_price": 250,
+        "description": "Pot roasted mixed vegetables."
+    },
+    {
+        "name": "Dhokla",
+        "city": "Daman",
+        "state": "Dadra and Nagar Haveli and Daman and Diu",
+        "type": "Veg",
+        "category": "Snack",
+        "popularity_score": 92,
+        "estimated_price": 100,
+        "description": "Steamed savory cake."
+    },
+    {
+        "name": "Butter Chicken",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 100,
+        "estimated_price": 450,
+        "description": "Iconic tomato based chicken curry."
+    },
+    {
+        "name": "Chole Bhature",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 100,
+        "estimated_price": 200,
+        "description": "Spicy chickpeas with fried bread."
+    },
+    {
+        "name": "Skyu",
+        "city": "Leh",
+        "state": "Ladakh",
+        "type": "Veg",
+        "category": "Main Course",
+        "popularity_score": 95,
+        "estimated_price": 200,
+        "description": "Pasta stew with root vegetables."
+    },
+    {
+        "name": "Thukpa",
+        "city": "Leh",
+        "state": "Ladakh",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 98,
+        "estimated_price": 250,
+        "description": "Noodle soup."
+    },
+    {
+        "name": "Tuna Curry",
+        "city": "Kavaratti",
+        "state": "Lakshadweep",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 98,
+        "estimated_price": 300,
+        "description": "Spicy tuna fish curry."
+    },
+    {
+        "name": "Kavaratti Biryani",
+        "city": "Kavaratti",
+        "state": "Lakshadweep",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 99,
+        "estimated_price": 400,
+        "description": "Flavorful island biryani."
+    },
+    {
+        "name": "Creole Prawn Curry",
+        "city": "Puducherry",
+        "state": "Puducherry",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 98,
+        "estimated_price": 450,
+        "description": "French influenced prawn curry."
+    },
+    {
+        "name": "Chicken Chettinad",
+        "city": "Puducherry",
+        "state": "Puducherry",
+        "type": "Non-Veg",
+        "category": "Main Course",
+        "popularity_score": 96,
+        "estimated_price": 350,
+        "description": "Spicy chicken curry."
+    }
+]

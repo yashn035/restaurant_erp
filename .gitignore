@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Environment variables
+.env
+server/.env
+client/.env
+ml-service/.env
+
+# Python & Tests
+__pycache__/
+*.pyc
+.pytest_cache/
+ml-service/alert_service.log
+
+# Logs
+*.log
+npm-debug.log*
+server/server_log.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary Data & Progress
+district_gen_progress.json
+district_test_results.json
+all_india_districts.json
+*.bak
+patch_*.js
+
+# Builds
+client/dist/
+client/build/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific uploads
+server/uploads/

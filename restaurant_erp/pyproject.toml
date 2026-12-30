@@ -1,0 +1,27 @@
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "restaurant_erp"
+authors = [
+    { name = "Epicurean Restaurant ERP Team", email = "dev@epicurean-erp.local" }
+]
+description = "Restaurant Management ERP application for ERPNext v15 and Frappe Framework with recipe stock validation, table management, idempotent REST APIs, thermal billing, and FastAPI XGBoost integration."
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    "requests>=2.31.0",
+]
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<16.0.0"
+erpnext = ">=15.0.0,<16.0.0"
+
+[tool.flit.module]
+name = "restaurant_erp"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"

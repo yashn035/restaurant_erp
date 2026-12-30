@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Printable Table QR Codes</title>
+    <!-- Include QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <!-- Tailwind for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Print Styles */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+            .grid { 
+                display: grid; 
+                grid-template-columns: repeat(3, 1fr) !important; 
+                gap: 2rem !important;
+            }
+            .qr-card {
+                page-break-inside: avoid;
+                border: 2px dashed #ccc !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen p-8 text-gray-800">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- Controls (Hidden on Print) -->
+        <div class="no-print bg-white p-6 rounded-xl shadow-md mb-8">
+            <h1 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                <span>🖨️</span> Epicurean QR Code Generator
+            </h1>
+            <p class="text-gray-600 mb-6">Enter your deployed Customer App Vercel URL to generate printable QR codes for each table.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block text-sm font-bold mb-1">Deployed Vercel URL</label>
+                    <input type="url" id="baseUrl" class="w-full border p-2 rounded focus:ring-2 focus:ring-amber-500 outline-none" value="https://epicurean-uw1adqlzr-35shanmukhtawde-beeps-projects.vercel.app" placeholder="https://your-vercel.app">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-1">Number of Tables</label>
+                    <input type="number" id="numTables" class="w-full border p-2 rounded focus:ring-2 focus:ring-amber-500 outline-none" value="10" min="1" max="100">
+                </div>
+            </div>
+            
+            <div class="flex gap-4">
+                <button onclick="generateCodes()" class="bg-amber-600 text-white font-bold py-2 px-6 rounded hover:bg-amber-700 transition">Generate Codes</button>
+                <button onclick="window.print()" class="bg-gray-800 text-white font-bold py-2 px-6 rounded hover:bg-gray-900 transition flex items-center gap-2">
+                    Print / Save as PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- QR Code Grid -->
+        <div id="qrGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Codes will be injected here -->
+        </div>
+
+    </div>
+
+    <script>
+        function generateCodes() {
+            const grid = document.getElementById('qrGrid');
+            const baseUrl = document.getElementById('baseUrl').value.replace(/\/$/, ""); // Remove trailing slash
+            const numTables = parseInt(document.getElementById('numTables').value);
+
+            grid.innerHTML = ''; // Clear previous
+
+            for (let i = 1; i <= numTables; i++) {
+                const url = `${baseUrl}/guest/menu?table=${i}`;
+                
+                // Create Card Container
+                const card = document.createElement('div');
+                card.className = "qr-card bg-white p-6 rounded-2xl shadow-sm text-center border-2 border-transparent flex flex-col items-center justify-center";
+                
+                // Restaurant Branding
+                card.innerHTML = `
+                    <h2 class="text-2xl font-black text-gray-900 mb-1 tracking-tight">EPICUREAN</h2>
+                    <p class="text-sm text-gray-500 font-semibold mb-6 uppercase tracking-widest">Smart Dining</p>
+                    
+                    <div class="bg-white p-2 rounded-xl shadow-inner border mb-6">
+                        <canvas id="qr-${i}"></canvas>
+                    </div>
+                    
+                    <h3 class="text-3xl font-black text-amber-600 mb-2">Table ${i}</h3>
+                    <p class="text-gray-800 font-medium">Scan to view menu & order!</p>
+                `;
+                
+                grid.appendChild(card);
+
+                // Generate QR Code onto the specific canvas
+                QRCode.toCanvas(document.getElementById(`qr-${i}`), url, {
+                    width: 200,
+                    margin: 1,
+                    color: {
+                        dark: '#111827', // dark slate
+                        light: '#ffffff'
+                    }
+                }, function (error) {
+                    if (error) console.error(error);
+                });
+            }
+        }
+
+        // Generate initially
+        window.addEventListener('DOMContentLoaded', generateCodes);
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+services:
+  mariadb:
+    image: mariadb:10.6
+    container_name: erpnext-mariadb
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --skip-innodb-read-only-compressed
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-admin}
+    volumes:
+      - erpnext-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-admin}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis-cache:
+    image: redis:7-alpine
+    container_name: erpnext-redis-cache
+    restart: unless-stopped
+
+  redis-queue:
+    image: redis:7-alpine
+    container_name: erpnext-redis-queue
+    restart: unless-stopped
+
+  ml-service:
+    build:
+      context: ./ml-service
+    container_name: erpnext-ml-service
+    restart: unless-stopped
+    ports:
+      - "8500:8500"
+    environment:
+      DEBUG: "False"
+      PORT: "8500"
+      ENABLE_SCHEDULER: "False"
+      ERPNEXT_URL: "http://erpnext:8000"
+      ERPNEXT_API_KEY: ${ERPNEXT_API_KEY:-}
+      ERPNEXT_API_SECRET: ${ERPNEXT_API_SECRET:-}
+      ERPNEXT_DEFAULT_SUPPLIER: ${ERPNEXT_DEFAULT_SUPPLIER:-Fresh Farms}
+      ERPNEXT_COMPANY: ${ERPNEXT_COMPANY:-Epicurean Kitchen}
+
+  erpnext:
+    image: frappe/erpnext:v15
+    container_name: erpnext-app
+    restart: unless-stopped
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis-cache:
+        condition: service_started
+      redis-queue:
+        condition: service_started
+      ml-service:
+        condition: service_started
+    ports:
+      - "8000:8000"
+    environment:
+      SITE_NAME: ${SITE_NAME:-restaurant.localhost}
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+      REDIS_CACHE: redis://redis-cache:6379
+      REDIS_QUEUE: redis://redis-queue:6379
+      ML_SERVICE_URL: http://ml-service:8500
+    volumes:
+      - erpnext-sites:/home/frappe/frappe-bench/sites
+      - ./restaurant_erp:/home/frappe/frappe-bench/apps/restaurant_erp
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        cd /home/frappe/frappe-bench
+        if ! /home/frappe/frappe-bench/env/bin/python -c "import restaurant_erp" 2>/dev/null; then
+          /home/frappe/frappe-bench/env/bin/pip install --no-deps -e apps/restaurant_erp
+        fi
+        /home/frappe/frappe-bench/env/bin/python -c "p='sites/apps.txt'; t=open(p).read().replace('erpnextrestaurant_erp','erpnext\nrestaurant_erp'); lines=[l.strip() for l in t.splitlines() if l.strip()]; ('restaurant_erp' in lines) or lines.append('restaurant_erp'); open(p,'w').write('\n'.join(lines)+'\n')"
+        bench set-config -g db_host mariadb
+        bench set-config -g db_port 3306
+        bench set-config -g redis_cache redis://redis-cache:6379
+        bench set-config -g redis_queue redis://redis-queue:6379
+        bench set-config -g redis_socketio redis://redis-queue:6379
+        if [ ! -d "sites/$$SITE_NAME" ]; then
+          bench new-site "$$SITE_NAME" \
+            --mariadb-root-password "$$DB_ROOT_PASSWORD" \
+            --admin-password "$$ADMIN_PASSWORD" \
+            --mariadb-user-host-login-scope='%' \
+            --db-host mariadb \
+            --db-port 3306 \
+            --no-mariadb-socket \
+            --install-app erpnext
+          bench --site "$$SITE_NAME" install-app restaurant_erp
+          bench --site "$$SITE_NAME" set-config restaurant_ml_service_url "$$ML_SERVICE_URL"
+          bench --site "$$SITE_NAME" set-config restaurant_ml_timeout 10
+          bench --site "$$SITE_NAME" set-config developer_mode 1
+        fi
+        bench --site "$$SITE_NAME" migrate
+        bench --site "$$SITE_NAME" clear-cache
+        bench use "$$SITE_NAME"
+        exec /home/frappe/frappe-bench/env/bin/gunicorn \
+          --chdir=/home/frappe/frappe-bench/sites \
+          --bind=0.0.0.0:8000 \
+          --threads=4 \
+          --workers=2 \
+          --worker-class=gthread \
+          --timeout=120 \
+          frappe.app:application
+
+volumes:
+  erpnext-db-data:
+  erpnext-sites:

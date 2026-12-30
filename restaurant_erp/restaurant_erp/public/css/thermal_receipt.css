@@ -1,0 +1,58 @@
+/* 80mm thermal printer helper styles for Restaurant ERP */
+.thermal-receipt {
+    width: 72mm;
+    max-width: 80mm;
+    margin: 0 auto;
+    padding: 3mm 2mm;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    line-height: 1.35;
+    color: #000;
+    background: #fff;
+}
+
+.thermal-receipt .tr-center {
+    text-align: center;
+}
+
+.thermal-receipt .tr-right {
+    text-align: right;
+}
+
+.thermal-receipt .tr-bold {
+    font-weight: 700;
+}
+
+.thermal-receipt .tr-divider {
+    border-top: 1px dashed #000;
+    margin: 5px 0;
+}
+
+.thermal-receipt table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.thermal-receipt th,
+.thermal-receipt td {
+    padding: 2px 1px;
+    vertical-align: top;
+    font-size: 10.5px;
+}
+
+@media print {
+    @page {
+        size: 80mm auto;
+        margin: 0;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .thermal-receipt {
+        width: 72mm;
+        margin: 0 auto;
+    }
+}
