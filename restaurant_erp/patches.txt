@@ -1,0 +1,8 @@
+[pre_model_sync]
+# Patches executed BEFORE model sync (schema changes)
+
+[post_model_sync]
+# Patches executed AFTER model sync (data + custom field setup)
+restaurant_erp.patches.v1_0.add_custom_fields
+restaurant_erp.patches.v1_1.add_stock_entry_ref
+restaurant_erp.patches.v1_2.add_po_ml_fields
