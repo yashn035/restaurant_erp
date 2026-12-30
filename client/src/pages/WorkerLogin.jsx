@@ -24,7 +24,6 @@ const WorkerLogin = () => {
 
     const handleLogin = async (e) => {
         e.preventDefault();
-        console.log('WorkerLogin: Submit button clicked', { email, password });
 
         // Domain Enforcement
         if (!email.toLowerCase().endsWith('@restauranterp.com')) {

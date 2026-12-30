@@ -1,29 +1,25 @@
 const express = require('express');
 const router = express.Router();
 const menuController = require('../controllers/menu.controller');
-const multer = require('multer'); // Import multer
+const multer = require('multer');
+const { authMiddleware, requireAdmin } = require('../middleware/auth.middleware');
 
-// Configure multer to store file in memory temporarily
 const upload = multer({ storage: multer.memoryStorage() });
 
-// Standard routes
+// Public menu read; admin-only menu management
 router.route('/')
     .get(menuController.getMenuItems)
-    .post(menuController.createMenuItem);
+    .post(authMiddleware, requireAdmin, menuController.createMenuItem);
 
 router.route('/:id')
-    .put(menuController.updateMenuItem)
-    .delete(menuController.deleteMenuItem);
+    .put(authMiddleware, requireAdmin, menuController.updateMenuItem)
+    .delete(authMiddleware, requireAdmin, menuController.deleteMenuItem);
 
-// --- NEW ROUTE FOR PDF UPLOAD ---
-// 'pdf' is the key name we will use in the frontend form data
-router.post('/upload-pdf', upload.single('pdf'), menuController.uploadMenuPdf);
+// Admin-only PDF upload & batch image generation
+router.post('/upload-pdf', authMiddleware, requireAdmin, upload.single('pdf'), menuController.uploadMenuPdf);
+router.post('/batch-generate-images', authMiddleware, requireAdmin, menuController.batchGenerateImages);
 
-// --- BATCH IMAGE GENERATION ---
-router.post('/batch-generate-images', menuController.batchGenerateImages);
-
-
-// ML Recommendations
+// Public ML regional menu recommendations
 const menuRecommendationController = require('../controllers/menu.recommendation.controller');
 router.post('/recommendations', menuRecommendationController.recommendMenu);
 router.get('/locations', menuRecommendationController.getLocations);

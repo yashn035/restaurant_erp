@@ -1,41 +1,90 @@
 const jwt = require('jsonwebtoken');
 
-const authMiddleware = (req, res, next) => {
-    const token = req.header('Authorization')?.replace('Bearer ', '');
+const ADMIN_ROLES = new Set(['admin', 'manager', 'owner']);
 
-    console.log('🔐 Auth Middleware - Token received:', token ? 'YES' : 'NO');
-    console.log('🔐 Auth Middleware - Token (first 20 chars):', token?.substring(0, 20));
+const getJwtSecret = () => {
+    const secret = process.env.JWT_SECRET;
+    if (!secret || !secret.trim()) {
+        throw new Error('JWT_SECRET environment variable is required and not configured.');
+    }
+    return secret;
+};
+
+const authMiddleware = (req, res, next) => {
+    const authHeader = req.header('Authorization') || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
 
     if (!token) {
-        console.log('❌ Auth Middleware - No token provided');
         return res.status(401).json({ message: 'No token, authorization denied' });
     }
 
     try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your_jwt_secret_key');
-        console.log('✅ Auth Middleware - Token verified for user:', decoded.email || decoded.id);
+        const decoded = jwt.verify(token, getJwtSecret());
         req.user = decoded;
         next();
     } catch (err) {
-        console.log('❌ Auth Middleware - Token verification failed:', err.message);
-        res.status(401).json({ message: 'Token is not valid' });
+        return res.status(401).json({ message: 'Token is not valid' });
     }
 };
 
 const optionalAuth = (req, res, next) => {
-    const token = req.header('Authorization')?.replace('Bearer ', '');
+    const authHeader = req.header('Authorization') || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
 
     if (!token) {
-        return next(); // Continue without user
+        return next();
     }
 
     try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your_jwt_secret_key');
+        const decoded = jwt.verify(token, getJwtSecret());
         req.user = decoded;
-        next();
     } catch (err) {
-        next(); // Ignore invalid token in optional auth
+        // Ignore invalid optional token and treat caller as guest
     }
+    next();
 };
 
-module.exports = { authMiddleware, optionalAuth };
+const requireStaff = (req, res, next) => {
+    if (!req.user) {
+        return res.status(401).json({ message: 'Authentication required' });
+    }
+    if (!req.user.role) {
+        return res.status(403).json({ message: 'Staff privileges required' });
+    }
+    next();
+};
+
+const requireAdmin = (req, res, next) => {
+    if (!req.user) {
+        return res.status(401).json({ message: 'Authentication required' });
+    }
+    const role = String(req.user.role || '').trim().toLowerCase();
+    if (!ADMIN_ROLES.has(role)) {
+        return res.status(403).json({ message: 'Admin/Manager privileges required' });
+    }
+    next();
+};
+
+const requireRoles = (...allowedRoles) => {
+    const normalized = new Set(allowedRoles.map((r) => String(r).trim().toLowerCase()));
+    return (req, res, next) => {
+        if (!req.user) {
+            return res.status(401).json({ message: 'Authentication required' });
+        }
+        const role = String(req.user.role || '').trim().toLowerCase();
+        if (!role || !normalized.has(role)) {
+            return res.status(403).json({ message: 'Insufficient role permissions' });
+        }
+        next();
+    };
+};
+
+module.exports = {
+    authMiddleware,
+    optionalAuth,
+    requireStaff,
+    requireAdmin,
+    requireRoles,
+    getJwtSecret,
+    ADMIN_ROLES,
+};

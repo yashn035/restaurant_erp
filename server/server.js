@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const mongoose = require('mongoose');
 const connectDB = require('./config/database');
 
 // --- Initialization ---
@@ -8,6 +9,12 @@ const PORT = process.env.PORT || 3001;
 
 // --- Connect to Database ---
 connectDB();
+
+// Require mandatory JWT secret at startup (never fall back to a hardcoded secret)
+if (!process.env.JWT_SECRET || !process.env.JWT_SECRET.trim()) {
+  console.error('❌ Fatal: JWT_SECRET environment variable is required.');
+  process.exit(1);
+}
 
 // --- Middleware ---
 app.use(cors({
@@ -66,6 +73,15 @@ app.use('/api/purchase-orders', purchaseOrderRoutes);
 app.use('/uploads', express.static('uploads')); // Serve uploaded files
 
 console.log('All API routes have been set up.'); // TRACER 4
+
+app.get('/api/health', (req, res) => {
+  const connected = mongoose.connection.readyState === 1;
+  res.status(connected ? 200 : 503).json({
+    status: connected ? 'healthy' : 'degraded',
+    service: 'restaurant-erp-express',
+    database: connected ? 'connected' : 'disconnected',
+  });
+});
 
 app.get('/', (req, res) => {
   res.send('Restaurant ERP Backend is running...');

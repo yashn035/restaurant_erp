@@ -2,9 +2,29 @@ const express = require('express');
 const router = express.Router();
 const Order = require('../models/order.model');
 const Reservation = require('../models/reservation.model');
+const { authMiddleware, requireAdmin } = require('../middleware/auth.middleware');
 
-// Get live statistics for guest landing page
-router.get('/stats', async (req, res) => {
+// Public aggregate non-PII counters for Guest Landing page
+router.get('/public', async (req, res) => {
+    try {
+        const totalOrders = await Order.countDocuments({ status: 'Completed' });
+        const totalReservations = await Reservation.countDocuments();
+        const activeOrders = await Order.countDocuments({
+            status: { $in: ['Pending', 'Preparing'] }
+        });
+        const totalTables = 20;
+        res.json({
+            totalCustomers: totalOrders + totalReservations,
+            reviewsCount: Math.floor((totalOrders + totalReservations) * 0.7),
+            tablesAvailable: Math.max(0, totalTables - activeOrders),
+        });
+    } catch (error) {
+        res.status(500).json({ message: 'Failed to fetch public statistics' });
+    }
+});
+
+// Admin-protected operational statistics
+router.get('/stats', authMiddleware, requireAdmin, async (req, res) => {
     try {
         // Get total completed orders (as a proxy for satisfied customers)
         const totalOrders = await Order.countDocuments({ status: 'Completed' });

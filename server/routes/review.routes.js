@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Review = require('../models/review.model');
 const Menu = require('../models/menu.model');
-const { authMiddleware: auth } = require('../middleware/auth.middleware');
+const { authMiddleware: auth, requireAdmin } = require('../middleware/auth.middleware');
 
 // Create a review
 router.post('/', auth, async (req, res) => {
@@ -89,7 +89,7 @@ router.get('/user', auth, async (req, res) => {
 // --- ADMIN ROUTES ---
 
 // Get all reviews (Admin)
-router.get('/admin/all', auth, async (req, res) => {
+router.get('/admin/all', auth, requireAdmin, async (req, res) => {
     try {
         const reviews = await Review.find()
             .populate('user', 'name email')
@@ -102,7 +102,7 @@ router.get('/admin/all', auth, async (req, res) => {
 });
 
 // Toggle review visibility
-router.patch('/:id/visibility', auth, async (req, res) => {
+router.patch('/:id/visibility', auth, requireAdmin, async (req, res) => {
     try {
         const review = await Review.findById(req.params.id);
         if (!review) return res.status(404).json({ message: 'Review not found' });
@@ -116,7 +116,7 @@ router.patch('/:id/visibility', auth, async (req, res) => {
 });
 
 // Delete review
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', auth, requireAdmin, async (req, res) => {
     try {
         await Review.findByIdAndDelete(req.params.id);
         res.json({ message: 'Review deleted' });

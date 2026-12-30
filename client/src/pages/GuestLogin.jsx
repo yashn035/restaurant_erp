@@ -110,7 +110,7 @@ const GuestLogin = () => {
                 <div className="bg-slate-900/50 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/10 p-8 md:p-10 relative overflow-hidden">
                     <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600"></div>
 
-                    <form className="space-y-6" autoComplete="off">
+                    <form onSubmit={handleSubmit} className="space-y-6" autoComplete="off">
                         <div>
                             <label className="block text-sm font-bold text-slate-300 mb-2 ml-1">Email address</label>
                             <div className="relative group">
@@ -153,8 +153,7 @@ const GuestLogin = () => {
                         </div>
 
                         <button
-                            type="button"
-                            onClick={handleSubmit}
+                            type="submit"
                             disabled={isLoading}
                             className="w-full flex justify-center py-4 px-4 border border-transparent rounded-xl shadow-lg shadow-amber-900/20 text-sm font-bold text-slate-900 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500 transition-all disabled:opacity-70 disabled:cursor-not-allowed transform active:scale-[0.98]"
                         >

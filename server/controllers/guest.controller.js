@@ -2,6 +2,7 @@ const Guest = require('../models/guest.model');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const sendEmail = require('../services/email.service');
+const { getJwtSecret } = require('../middleware/auth.middleware');
 
 exports.forgotPassword = async (req, res) => {
     try {
@@ -97,7 +98,7 @@ exports.register = async (req, res) => {
             name: newGuest.name,
             email: newGuest.email,
             phone: newGuest.phone
-        }, process.env.JWT_SECRET || 'your_jwt_secret_key', { expiresIn: '24h' });
+        }, getJwtSecret(), { expiresIn: '24h' });
 
         res.status(201).json({
             token,
@@ -111,22 +112,17 @@ exports.register = async (req, res) => {
 };
 
 exports.login = async (req, res) => {
-    console.log("Guest Login Request Body:", req.body); // LOGGING
     try {
         const { email, password } = req.body;
         const guest = await Guest.findOne({ email });
-        console.log("Guest found:", guest ? "Yes" : "No"); // LOGGING
 
         if (!guest) {
-            console.log("Guest not found for email:", email);
             return res.status(400).json({ message: 'Invalid credentials' });
         }
 
         const isMatch = await bcrypt.compare(password, guest.password);
-        console.log("Password match:", isMatch); // LOGGING
 
         if (!isMatch) {
-            console.log("Password incorrect");
             return res.status(400).json({ message: 'Invalid credentials' });
         }
 
@@ -136,9 +132,7 @@ exports.login = async (req, res) => {
             name: guest.name,
             email: guest.email,
             phone: guest.phone
-        }, process.env.JWT_SECRET || 'your_jwt_secret_key', { expiresIn: '24h' });
-
-        console.log("Login successful, token generated"); // LOGGING
+        }, getJwtSecret(), { expiresIn: '24h' });
 
         res.json({
             token,

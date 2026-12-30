@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronRight, Star, Utensils, Clock, MapPin, Coffee, X, Menu, Check, Loader2, Calendar, Users, Phone, User, Minus, Plus, Settings, Instagram, Facebook, Twitter, ChevronDown, UserCircle, Briefcase, FileText } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { getMenuItems, createReservation, getStats, getOrders, getReservations } from '../services/api';
+import { getMenuItems, createReservation, getPublicStats, getPublicTableAvailability } from '../services/api';
 import { useToast } from '../context/ToastContext'; // Import Hook
 import logo from '../assets/logo_dark.png';
 import Experience from '../components/3d/Experience';
@@ -135,21 +135,8 @@ const GuestLanding = () => {
         if (isReservationModalOpen) {
             const fetchTableStatus = async () => {
                 try {
-                    const [ordersRes, resRes] = await Promise.all([getOrders(), getReservations()]);
-                    const statuses = {};
-                    tables.forEach(t => statuses[t] = 'Available');
-
-                    resRes.data.forEach(res => {
-                        if (res.status === 'Seated' && res.tableNumber) {
-                            statuses[normalizeTable(res.tableNumber)] = 'Seated';
-                        }
-                    });
-                    ordersRes.data.forEach(order => {
-                        if (['Pending', 'Preparing', 'Ready'].includes(order.status) && order.tableNumber) {
-                            statuses[normalizeTable(order.tableNumber)] = 'Order Active';
-                        }
-                    });
-                    setTableStatuses(statuses);
+                    const res = await getPublicTableAvailability();
+                    setTableStatuses(res.data?.tables || {});
                 } catch (error) {
                     console.error("Failed to fetch table statuses", error);
                 }
@@ -185,8 +172,8 @@ const GuestLanding = () => {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const response = await getStats();
-                setStats(response.data);
+                const response = await getPublicStats();
+                setStats(prev => ({ ...prev, ...response.data }));
             } catch (error) {
                 console.error('Failed to fetch stats', error);
             }

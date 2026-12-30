@@ -23,19 +23,26 @@ apiClient.interceptors.request.use(
     (error) => Promise.reject(error)
 );
 
-// Add a response interceptor to handle global errors (like 401)
+// Add a response interceptor to handle expired/invalid auth tokens safely
 apiClient.interceptors.response.use(
     (response) => response,
     (error) => {
         if (error.response && error.response.status === 401) {
-            console.warn('🔐 API - Unauthorized access detected. Clearing tokens...');
-            localStorage.removeItem('workerToken');
-            localStorage.removeItem('workerUser');
-            localStorage.removeItem('guestToken');
-            localStorage.removeItem('guestUser');
-            // Hard reload only if not already on a login page to avoid infinite loops
-            if (!window.location.pathname.includes('login')) {
-                window.location.href = window.location.pathname.startsWith('/guest') ? '/guest/login' : '/worker/login';
+            const hadWorkerToken = Boolean(localStorage.getItem('workerToken'));
+            const hadGuestToken = Boolean(localStorage.getItem('guestToken'));
+            const reqUrl = error.config?.url || '';
+            const isAuthAttempt = reqUrl.includes('/login') || reqUrl.includes('/register');
+
+            if ((hadWorkerToken || hadGuestToken) && !isAuthAttempt) {
+                localStorage.removeItem('workerToken');
+                localStorage.removeItem('workerUser');
+                localStorage.removeItem('guestToken');
+                localStorage.removeItem('guestUser');
+                if (!window.location.pathname.includes('login')) {
+                    window.location.href = hadGuestToken || window.location.pathname.startsWith('/guest')
+                        ? '/guest/login'
+                        : '/worker/login';
+                }
             }
         }
         return Promise.reject(error);
@@ -126,6 +133,8 @@ export const getGuestProfile = (token) => apiClient.get('/guest/profile', {
 
 // Stats API
 export const getStats = () => apiClient.get('/stats/stats');
+export const getPublicStats = () => apiClient.get('/stats/public');
+export const getPublicTableAvailability = () => apiClient.get('/reservations/table-availability');
 
 // Payment API
 export const createPaymentOrder = (orderId, amount) => apiClient.post('/payments/create-order', { orderId, amount });

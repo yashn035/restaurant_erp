@@ -18,7 +18,7 @@ const reservationSchema = new mongoose.Schema({
     },
     userId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Guest', // Optional link to guest profile
+        ref: 'Guest',
         default: null
     },
     tableNumber: {
@@ -35,6 +35,12 @@ const reservationSchema = new mongoose.Schema({
         type: Date,
         required: [true, 'Reservation date and time are required.']
     },
+    durationMinutes: {
+        type: Number,
+        default: 90,
+        min: [15, 'Reservation duration must be at least 15 minutes.'],
+        max: [480, 'Reservation duration cannot exceed 8 hours.']
+    },
     status: {
         type: String,
         enum: ['Pending', 'Confirmed', 'Seated', 'Checked Out', 'Cancelled', 'No-Show'],
@@ -45,5 +51,7 @@ const reservationSchema = new mongoose.Schema({
         trim: true
     }
 }, { timestamps: true });
+
+reservationSchema.index({ tableNumber: 1, status: 1, reservationTime: 1 });
 
 module.exports = mongoose.model('Reservation', reservationSchema);

@@ -1,7 +1,8 @@
 const Bill = require('../models/bill.model');
+const Order = require('../models/order.model');
 const { sendMessage } = require('../services/whatsapp.service'); // Import the new service
 
-// @desc    Get a bill for a specific order
+// @desc    Get a bill for a specific order (owner guest or staff)
 // @route   GET /api/bills/order/:orderId
 exports.getBillByOrderId = async (req, res) => {
     try {
@@ -9,6 +10,16 @@ exports.getBillByOrderId = async (req, res) => {
         if (!bill) {
             return res.status(404).json({ message: 'Bill not found for this order.' });
         }
+
+        // Enforce ownership for guest callers (staff tokens carry a role claim)
+        if (req.user && !req.user.role) {
+            const order = await Order.findById(req.params.orderId).select('guestId');
+            const callerId = String(req.user.id || req.user._id || '');
+            if (!order || !order.guestId || String(order.guestId) !== callerId) {
+                return res.status(403).json({ message: 'You are not authorized to view this bill.' });
+            }
+        }
+
         res.status(200).json(bill);
     } catch (error) {
         res.status(500).json({ message: 'Error fetching bill', error: error.message });

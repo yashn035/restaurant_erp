@@ -1,14 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const reportController = require('../controllers/report.controller');
+const { authMiddleware, requireAdmin } = require('../middleware/auth.middleware');
 
-// Route for sales data (e.g., /api/reports/sales?days=30)
-router.get('/sales', reportController.getSalesOverTime);
-
-// Route for menu performance data
-router.get('/menu-performance', reportController.getMenuPerformance);
-
-// This is the new route for the dashboard stats
-router.get('/dashboard-stats', reportController.getDashboardStats);
+router.get('/sales', authMiddleware, requireAdmin, reportController.getSalesOverTime);
+router.get('/menu-performance', authMiddleware, requireAdmin, reportController.getMenuPerformance);
+router.get('/dashboard-stats', authMiddleware, requireAdmin, reportController.getDashboardStats);
 
 module.exports = router;

@@ -15,6 +15,19 @@ const orderItemSchema = new mongoose.Schema({
     }
 });
 
+const deductedIngredientSchema = new mongoose.Schema({
+    inventoryItemId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Inventory',
+        required: true
+    },
+    quantityDeducted: {
+        type: Number,
+        required: true,
+        min: [0, 'Deducted quantity cannot be negative.']
+    }
+}, { _id: false });
+
 const orderSchema = new mongoose.Schema({
     tableNumber: {
         type: String,
@@ -31,6 +44,15 @@ const orderSchema = new mongoose.Schema({
         required: true,
         enum: ['Pending', 'Preparing', 'Completed', 'Cancelled'],
         default: 'Pending'
+    },
+    // Tracks exact raw ingredient quantities deducted so cancellation restores them once
+    deductedIngredients: {
+        type: [deductedIngredientSchema],
+        default: []
+    },
+    inventoryRestored: {
+        type: Boolean,
+        default: false
     },
     // This field distinguishes between staff-placed orders and customer QR app orders
     orderType: {
@@ -67,11 +89,11 @@ const orderSchema = new mongoose.Schema({
         type: Date,
         default: Date.now
     }
-}, { timestamps: true }); // Automatically adds updatedAt as well
+}, { timestamps: true });
 
-// Performance Indexes for frequent dashboard and worker queries
 orderSchema.index({ status: 1 });
 orderSchema.index({ createdAt: -1 });
 orderSchema.index({ orderType: 1 });
+orderSchema.index({ tableNumber: 1, status: 1 });
 
 module.exports = mongoose.model('Order', orderSchema);

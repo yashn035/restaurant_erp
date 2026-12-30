@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingCart, Plus, Minus, X, ChevronLeft, ChevronRight, CheckCircle, Utensils, Star, ChevronDown } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { getMenuItems, createOrder, updatePaymentStatus, getBillByOrderIdPayment, createPaymentOrder, verifyPayment, getOrders, getReservations } from '../services/api';
+import { getMenuItems, createOrder, updatePaymentStatus, getBillByOrderIdPayment, createPaymentOrder, verifyPayment, getPublicTableAvailability } from '../services/api';
 import { useToast } from '../context/ToastContext';
 import PaymentMethodModal from '../components/ui/PaymentMethodModal';
 import BillDisplay from '../components/ui/BillDisplay';
@@ -48,21 +48,8 @@ const GuestMenu = () => {
     useEffect(() => {
         const fetchTableStatus = async () => {
             try {
-                const [ordersRes, resRes] = await Promise.all([getOrders(), getReservations()]);
-                const statuses = {};
-                tables.forEach(t => statuses[t] = 'Available');
-
-                resRes.data.forEach(res => {
-                    if (res.status === 'Seated' && res.tableNumber) {
-                        statuses[normalizeTable(res.tableNumber)] = 'Seated';
-                    }
-                });
-                ordersRes.data.forEach(order => {
-                    if (['Pending', 'Preparing', 'Ready'].includes(order.status) && order.tableNumber) {
-                        statuses[normalizeTable(order.tableNumber)] = 'Order Active';
-                    }
-                });
-                setTableStatuses(statuses);
+                const res = await getPublicTableAvailability();
+                setTableStatuses(res.data?.tables || {});
             } catch (error) {
                 console.error("Failed to fetch table statuses", error);
             }

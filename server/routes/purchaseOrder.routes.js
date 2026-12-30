@@ -1,20 +1,19 @@
 const express = require('express');
 const router = express.Router();
 const poController = require('../controllers/purchaseOrder.controller');
+const { authMiddleware, requireAdmin, requireStaff } = require('../middleware/auth.middleware');
 
-// GET all purchase orders (optional ?status=Pending|Approved|Rejected)
-router.get('/', poController.getPurchaseOrders);
+// GET all purchase orders (staff/admin read)
+router.get('/', authMiddleware, requireStaff, poController.getPurchaseOrders);
 
-// POST create a new purchase order
-router.post('/', poController.createPurchaseOrder);
+// POST create a new purchase order (admin only)
+router.post('/', authMiddleware, requireAdmin, poController.createPurchaseOrder);
 
-// GET expiring inventory items (within 2-3 days)
-router.get('/expiring', poController.getExpiringItems);
+// GET expiring inventory items (staff/admin read)
+router.get('/expiring', authMiddleware, requireStaff, poController.getExpiringItems);
 
-// PUT approve a purchase order
-router.put('/:id/approve', poController.approvePurchaseOrder);
-
-// PUT reject a purchase order
-router.put('/:id/reject', poController.rejectPurchaseOrder);
+// PUT approve/reject a purchase order (admin only)
+router.put('/:id/approve', authMiddleware, requireAdmin, poController.approvePurchaseOrder);
+router.put('/:id/reject', authMiddleware, requireAdmin, poController.rejectPurchaseOrder);
 
 module.exports = router;

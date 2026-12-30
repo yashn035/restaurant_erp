@@ -5,6 +5,7 @@ const nodemailer = require('nodemailer');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { sendApprovalEmail } = require('../services/email.service');
+const { getJwtSecret } = require('../middleware/auth.middleware');
 
 // --- Worker Auth ---
 
@@ -37,7 +38,7 @@ exports.login = async (req, res) => {
         // Create token
         const token = jwt.sign(
             { id: staff._id, role: staff.role },
-            process.env.JWT_SECRET || 'your_jwt_secret_key',
+            getJwtSecret(),
             { expiresIn: '12h' }
         );
 
