@@ -1,0 +1,255 @@
+{#
+  Restaurant Bill — Jinja Print Format for Sales Invoice
+  ─────────────────────────────────────────────────────────
+  Layout : thermal-receipt style (80mm), centered with max-width
+           so it renders cleanly on A4 and A5 too.
+  Data   : Sales Invoice (doc). Uses the custom fields added in Phase 2:
+             doc.custom_table_number
+             doc.custom_gst_rate
+           and the standard fields: name, posting_date, currency,
+           net_total, total_taxes_and_charges, grand_total, items[].
+  Safety : Frappe v15 autoescapes Jinja output, so {{ item.item_name }}
+           is safe from HTML injection.
+#}
+
+<style>
+    /* All styles are scoped to .restaurant-bill to avoid bleeding into
+       Frappe's print preview chrome. */
+    .restaurant-bill {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 16px;
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        color: #222;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+    .restaurant-bill .header {
+        text-align: center;
+        border-bottom: 2px solid #333;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+    }
+    .restaurant-bill .header h1 {
+        margin: 0;
+        font-size: 24px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+    .restaurant-bill .header .tagline {
+        font-size: 11px;
+        color: #666;
+        margin-top: 4px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .restaurant-bill .meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .restaurant-bill .meta-col {
+        flex: 1;
+    }
+    .restaurant-bill .meta-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 3px;
+    }
+    .restaurant-bill .meta-row .label {
+        color: #888;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .restaurant-bill .meta-row .value {
+        font-weight: 600;
+        font-size: 12px;
+    }
+    .restaurant-bill table.items {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+    }
+    .restaurant-bill table.items th {
+        text-align: left;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #666;
+        border-bottom: 1px solid #999;
+        padding: 8px 4px;
+    }
+    .restaurant-bill table.items th.right,
+    .restaurant-bill table.items td.right { text-align: right; }
+    .restaurant-bill table.items td {
+        padding: 7px 4px;
+        font-size: 12px;
+        border-bottom: 1px solid #eee;
+        vertical-align: top;
+    }
+    .restaurant-bill .item-description {
+        font-size: 10px;
+        color: #888;
+        margin-top: 2px;
+    }
+    .restaurant-bill .totals {
+        font-size: 13px;
+    }
+    .restaurant-bill .totals .row {
+        display: flex;
+        justify-content: space-between;
+        padding: 3px 0;
+    }
+    .restaurant-bill .totals .row.discount {
+        color: #c0392b;
+    }
+    .restaurant-bill .totals .row.grand {
+        border-top: 2px solid #333;
+        margin-top: 6px;
+        padding-top: 10px;
+        font-size: 16px;
+        font-weight: 700;
+    }
+    .restaurant-bill .footer {
+        text-align: center;
+        margin-top: 22px;
+        padding-top: 14px;
+        border-top: 1px dashed #ccc;
+        font-size: 10px;
+        color: #888;
+    }
+    .restaurant-bill .footer .thanks {
+        font-size: 13px;
+        color: #333;
+        font-style: italic;
+        margin-bottom: 6px;
+    }
+
+    /* ── Printing overrides ─────────────────────────────────────── */
+    @media print {
+        .restaurant-bill {
+            max-width: none;
+            padding: 0;
+            margin: 0;
+        }
+    }
+</style>
+
+{%- set gst_rate = doc.custom_gst_rate if doc.custom_gst_rate is not none else 0 -%}
+{%- set gst_amount = doc.total_taxes_and_charges or 0 -%}
+{%- set company_name = doc.company or frappe.db.get_default("company") or "EPICUREAN" -%}
+{%- set has_gstin = doc.company and frappe.db.has_column("Company", "gstin") -%}
+{%- set company_gstin = frappe.db.get_value("Company", doc.company, "gstin") if has_gstin else None -%}
+
+<div class="restaurant-bill">
+
+    {# ─── Header ───────────────────────────────────────────────── #}
+    <div class="header">
+        <h1>{{ company_name }}</h1>
+        <div class="tagline">Restaurant &amp; Kitchen</div>
+    </div>
+
+    {# ─── Meta block (two columns) ──────────────────────────────── #}
+    <div class="meta">
+        <div class="meta-col">
+            <div class="meta-row">
+                <span class="label">Bill No</span>
+                <span class="value">{{ doc.name }}</span>
+            </div>
+            <div class="meta-row">
+                <span class="label">Date</span>
+                <span class="value">{{ frappe.utils.formatdate(doc.posting_date, "dd-MMM-yyyy") }}</span>
+            </div>
+            {% if doc.get("custom_order_type") == "Customer" %}
+            <div class="meta-row">
+                <span class="label">Order Type</span>
+                <span class="value">Dine-in</span>
+            </div>
+            {% endif %}
+        </div>
+        <div class="meta-col">
+            {% if doc.custom_table_number %}
+            <div class="meta-row">
+                <span class="label">Table</span>
+                <span class="value">{{ doc.custom_table_number }}</span>
+            </div>
+            {% endif %}
+            {% if doc.customer_name %}
+            <div class="meta-row">
+                <span class="label">Guest</span>
+                <span class="value">{{ doc.customer_name }}</span>
+            </div>
+            {% endif %}
+            <div class="meta-row">
+                <span class="label">Currency</span>
+                <span class="value">{{ doc.currency }}</span>
+            </div>
+        </div>
+    </div>
+
+    {# ─── Items table ──────────────────────────────────────────── #}
+    <table class="items">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th class="right">Qty</th>
+                <th class="right">Rate</th>
+                <th class="right">Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in doc.items %}
+            <tr>
+                <td>
+                    {{ item.item_name }}
+                    {% if item.description and item.description != item.item_name %}
+                    <div class="item-description">{{ item.description }}</div>
+                    {% endif %}
+                </td>
+                <td class="right">{{ item.qty }}</td>
+                <td class="right">{{ frappe.utils.fmt_money(item.rate, currency=doc.currency) }}</td>
+                <td class="right">{{ frappe.utils.fmt_money(item.amount, currency=doc.currency) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {# ─── Totals ───────────────────────────────────────────────── #}
+    <div class="totals">
+
+        <div class="row">
+            <span>Subtotal</span>
+            <span>{{ frappe.utils.fmt_money(doc.net_total, currency=doc.currency) }}</span>
+        </div>
+
+        {% if doc.discount_amount and doc.discount_amount > 0 %}
+        <div class="row discount">
+            <span>Discount</span>
+            <span>- {{ frappe.utils.fmt_money(doc.discount_amount, currency=doc.currency) }}</span>
+        </div>
+        {% endif %}
+
+        {% if gst_amount > 0 %}
+        <div class="row">
+            <span>GST{% if gst_rate %} @ {{ gst_rate }}%{% endif %}</span>
+            <span>{{ frappe.utils.fmt_money(gst_amount, currency=doc.currency) }}</span>
+        </div>
+        {% endif %}
+
+        <div class="row grand">
+            <span>Grand Total</span>
+            <span>{{ frappe.utils.fmt_money(doc.grand_total, currency=doc.currency) }}</span>
+        </div>
+    </div>
+
+    {# ─── Footer ───────────────────────────────────────────────── #}
+    <div class="footer">
+        <div class="thanks">Thank you for dining with us!</div>
+        {% if company_gstin %}
+        <div>GSTIN: {{ company_gstin }}</div>
+        {% endif %}
+        <div>This is a computer-generated bill.</div>
+    </div>
+</div>
